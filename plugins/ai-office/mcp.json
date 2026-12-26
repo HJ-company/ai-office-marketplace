@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ai-office": {
+      "type": "streamable-http",
+      "url": "https://ai-office.daniworks.kr/api/mcp"
+    }
+  }
+}

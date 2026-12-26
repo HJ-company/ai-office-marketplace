@@ -1,0 +1,16 @@
+{
+  "name": "ai-office",
+  "owner": {
+    "name": "Daniworks"
+  },
+  "metadata": {
+    "description": "AI 오피스 플러그인"
+  },
+  "plugins": [
+    {
+      "name": "ai-office",
+      "source": "./plugins/ai-office",
+      "description": "Claude Code에서 작업 상태를 AI 오피스에 기록합니다. 프롬프트와 도구 입출력은 훅으로 보내지 않습니다."
+    }
+  ]
+}

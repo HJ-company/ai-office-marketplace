@@ -1,0 +1,110 @@
+{
+  "description": "AI 오피스에 작업의 시작과 끝, 하위 에이전트, 쓴 도구의 이름을 기록합니다. 대화 내용과 도구의 입력, 출력은 보내지 않습니다.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ai-office",
+            "tool": "office_hook",
+            "input": {
+              "event": "UserPromptSubmit",
+              "session_id": "${session_id}",
+              "turn_id": "${turn_id}"
+            },
+            "timeout": 6
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ai-office",
+            "tool": "office_hook",
+            "input": {
+              "event": "PostToolUse",
+              "session_id": "${session_id}",
+              "turn_id": "${turn_id}",
+              "tool": "${tool_name}"
+            },
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ai-office",
+            "tool": "office_hook",
+            "input": {
+              "event": "SubagentStart",
+              "session_id": "${session_id}",
+              "turn_id": "${turn_id}",
+              "agent_id": "${agent_id}"
+            },
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ai-office",
+            "tool": "office_hook",
+            "input": {
+              "event": "SubagentStop",
+              "session_id": "${session_id}",
+              "turn_id": "${turn_id}",
+              "agent_id": "${agent_id}"
+            },
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ai-office",
+            "tool": "office_hook",
+            "input": {
+              "event": "Stop",
+              "session_id": "${session_id}",
+              "turn_id": "${turn_id}"
+            },
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ai-office",
+            "tool": "office_hook",
+            "input": {
+              "event": "Interrupt",
+              "session_id": "${session_id}",
+              "turn_id": "${turn_id}"
+            },
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

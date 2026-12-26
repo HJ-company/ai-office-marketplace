@@ -1,0 +1,20 @@
+{
+  "name": "ai-office",
+  "interface": {
+    "displayName": "AI 오피스"
+  },
+  "plugins": [
+    {
+      "name": "ai-office",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai-office"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
