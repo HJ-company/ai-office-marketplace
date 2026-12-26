@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-office",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "연결한 AI의 작업 시작과 완료를 3D 오피스에 기록하고 직원별 진행 상황을 확인합니다.",
   "author": {
     "name": "Daniworks"
@@ -9,11 +9,13 @@
   "extensions": {
     "com.openai": {
       "hooks": "./hooks/openai.json",
+      "onboardingSkill": "./skills/office-activity/SKILL.md",
       "interface": {
         "displayName": "AI 오피스",
         "shortDescription": "3D 오피스에서 AI 작업 기록과 현황 확인",
         "longDescription": "설치 후 OAuth로 AI 오피스에 로그인해 진행 중인 업무와 최근 작업을 확인하세요. 기록을 요청하면 작업 시작과 종료를 짧은 요약으로 보고합니다. 웹에서는 도구 호출이 생략될 수 있습니다.",
         "developerName": "Daniworks",
+        "websiteURL": "https://ai-office.daniworks.kr",
         "category": "Productivity",
         "capabilities": [
           "Interactive"

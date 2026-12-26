@@ -12,7 +12,7 @@
 
 웹용 플러그인은 배포 준비 중입니다. 현재 GitHub에서 가져온 항목은 [데스크톱 전용](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github)입니다. 웹에서 설치하려면 게시자가 스킬과 OAuth MCP를 포함한 ZIP을 [OpenAI 플러그인 배포 절차](https://developers.openai.com/plugins/deploy/submission)에 따라 게시해야 합니다.
 
-웹용 플러그인이 배포되면 플러그인에서 **연결**을 선택하고 오피스 계정으로 승인하세요. 웹 대화에서는 로컬 훅이 실행되지 않아 AI가 보고를 빠뜨릴 수 있습니다.
+웹용 플러그인이 배포되면 플러그인에서 **연결**을 선택하고 오피스 계정으로 승인하세요. 설치 후 **설정(Setup)** 을 실행하면 작업을 기록하지 않고 연결 상태와 직원 이름을 확인합니다. 웹 대화에서는 로컬 훅이 실행되지 않아 AI가 보고를 빠뜨릴 수 있습니다.
 
 ## Claude Code
 
