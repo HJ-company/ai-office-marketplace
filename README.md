@@ -4,11 +4,23 @@
 
 | 사용 환경 | 설치 방법 | 기록 방식 |
 |---|---|---|
-| ChatGPT 웹 등 표준 플러그인 지원 환경 | [표준 플러그인 ZIP](https://github.com/HJ-company/ai-office-marketplace/releases/latest/download/office-plugin.zip) | 스킬이 MCP 도구로 보고 |
+| ChatGPT 웹 | [플러그인](https://chatgpt.com/plugins)에서 사용자 지정 MCP 서버 추가 | AI가 MCP 도구로 보고 |
+| 원격 MCP 설정을 직접 읽는 표준 플러그인 클라이언트 | [표준 플러그인 ZIP](https://github.com/HJ-company/ai-office-marketplace/releases/latest/download/office-plugin.zip) | 스킬이 MCP 도구로 보고 |
 | Claude 웹 등 스킬과 커넥터를 따로 등록하는 환경 | [스킬 ZIP](https://github.com/HJ-company/ai-office-marketplace/releases/latest/download/office-activity.zip)과 아래 MCP 주소 | 스킬이 MCP 도구로 보고 |
 | Claude Code, 로컬 Codex | 아래 명령으로 마켓플레이스 설치 | 실행 환경에서 훅이 작업을 기록 |
 
-## 웹과 다른 AI 클라이언트
+## ChatGPT 웹
+
+노트북 아이콘이 붙은 항목은 데스크톱 전용입니다. 원격 HTTPS 서버도 ZIP이나 마켓플레이스에서 직접 선언하면 [데스크톱 전용으로 표시될 수 있습니다](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github).
+
+1. [ChatGPT 플러그인](https://chatgpt.com/plugins)에서 **추가 → 사용자 지정 MCP 서버 추가**를 선택합니다.
+2. 이름은 **AI 오피스 웹**, 서버 주소는 `https://ai-office.daniworks.kr/api/mcp`, 인증은 **OAuth**로 설정합니다.
+3. 위험 안내를 확인하고 동의하면 **플러그인으로 만들기**를 선택합니다. 로그인 화면에서 오피스에 사용하는 계정으로 승인합니다.
+4. 새 대화에서 AI 오피스 웹을 선택하고 “AI 오피스의 직원과 최근 작업을 확인해 줘”라고 요청합니다.
+
+직접 등록에는 [지원되는 워크스페이스와 생성 권한](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)이 필요합니다. 이 경로는 MCP 도구를 연결합니다. ZIP에 포함된 스킬은 함께 등록되지 않습니다.
+
+## Claude 웹과 다른 AI 클라이언트
 
 1. 플러그인 업로드를 허용하는 환경에서는 표준 ZIP을 그대로 설치하세요. 업로드 메뉴와 연결 권한은 제품과 워크스페이스 설정에 따라 다릅니다.
 2. 스킬과 MCP를 각각 설정한다면 스킬 ZIP을 추가하고 원격 커넥터에 `https://ai-office.daniworks.kr/api/mcp`를 등록하세요. Streamable HTTP와 OAuth 로그인이 필요합니다. 스킬을 지원하지 않으면 MCP 도구만 직접 요청할 수 있습니다.
